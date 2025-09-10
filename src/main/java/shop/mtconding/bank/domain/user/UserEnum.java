@@ -1,4 +1,4 @@
-package shop.mtconding.bank.user;
+package shop.mtconding.bank.domain.user;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
