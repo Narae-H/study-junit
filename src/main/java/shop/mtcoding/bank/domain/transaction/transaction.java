@@ -1,4 +1,4 @@
-package shop.mtconding.bank.domain.transaction;
+package shop.mtcoding.bank.domain.transaction;
 
 import java.time.LocalDateTime;
 
@@ -19,7 +19,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import shop.mtconding.bank.domain.account.Account;
+import shop.mtcoding.bank.domain.account.Account;
 
 @NoArgsConstructor 
 @Getter

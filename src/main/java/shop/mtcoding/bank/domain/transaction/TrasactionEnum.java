@@ -1,4 +1,4 @@
-package shop.mtconding.bank.domain.transaction;
+package shop.mtcoding.bank.domain.transaction;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

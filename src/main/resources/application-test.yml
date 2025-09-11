@@ -2,7 +2,7 @@ server:
   port: 8080
   servlet:
     encoding:
-      charset: utf-9
+      charset: utf-8
       force: true
 
 spring:
@@ -28,5 +28,5 @@ spring:
 
 logging:
   level:
-    '[shop.mtconding.bank]': DEBUG
+    '[shop.mtcoding.bank]': DEBUG
     '[org.hibernate.type]': TRACE

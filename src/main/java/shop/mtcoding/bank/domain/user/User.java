@@ -1,4 +1,4 @@
-package shop.mtconding.bank.domain.user;
+package shop.mtcoding.bank.domain.user;
 
 import java.time.LocalDateTime;
 

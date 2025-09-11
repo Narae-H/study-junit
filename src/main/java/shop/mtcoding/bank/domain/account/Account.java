@@ -1,4 +1,4 @@
-package shop.mtconding.bank.domain.account;
+package shop.mtcoding.bank.domain.account;
 
 import java.time.LocalDateTime;
 
@@ -18,7 +18,7 @@ import jakarta.persistence.Table;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import shop.mtconding.bank.domain.user.User;
+import shop.mtcoding.bank.domain.user.User;
 
 @NoArgsConstructor // 스프링이 User 객체 생성할 때 빈생성자로 new를 하기 때문
 @Getter
