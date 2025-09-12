@@ -13,6 +13,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import jakarta.servlet.http.HttpServletResponse;
 import shop.mtcoding.bank.domain.user.UserEnum;
 
 @Configuration
@@ -46,12 +47,21 @@ public class SecurityConfig {
     http.formLogin(AbstractHttpConfigurer::disable);
     http.httpBasic(AbstractHttpConfigurer::disable);
 
+    // 4. Exception 응답을 JSON으로 통일: '브라우저 호출(Whitelable Error Page), Postman호출 (JSON 혹은 상태코드), Test코드(빈 Body + status)'의 resturn 형태를 전부 다 JSON으로 동일하게 맞추기
+    http.exceptionHandling( exception -> exception
+      .authenticationEntryPoint( (request, response, authException) -> {
+        // response.setContentType("application/json;charset=utf-8");
+        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+        response.getWriter().println("error");
+      })
+    );
+
     // 4. JWT filter ? 
 
     // 5. 요청별 권한 설정(Authorization)
     http.authorizeHttpRequests(auth -> auth
                                 .requestMatchers("/api/s/**").authenticated() // 인증
-                                .requestMatchers("api/admin/**").hasRole(UserEnum.ADMIN.name()) // 권한 확인
+                                .requestMatchers("/api/admin/**").hasRole(UserEnum.ADMIN.name()) // 권한 확인
                                 .anyRequest().permitAll()
                                 );
     
